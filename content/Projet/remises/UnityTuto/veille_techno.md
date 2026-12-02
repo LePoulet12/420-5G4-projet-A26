@@ -5,39 +5,130 @@ weight = 1
 
 ## Question de recherche
 
-Comment construire une petite carte Unity 3D où un joueur peut heurter un mur, traverser une zone de sortie et retrouver cette sortie quand une salle change de forme ? Cette question relie les deux ateliers. La génération procédurale constitue une extension à expérimenter après la validation du parcours construit à la main.
+Comment construire une petite carte Unity 3D où un joueur peut heurter un mur, traverser une zone de 
+sortie et retrouver cette sortie quand une salle change de forme ? Cette question relie les deux 
+ateliers. La génération procédurale constitue une extension à expérimenter après la validation du 
+parcours construit à la main.
 
 ## Première recherche avec un LLM
 
-Recherche du 2 décembre 2026 avec Codex (famille GPT-6.2, recherche Web active). Les références consultées portent sur Unity 6.0 et ProBuilder 6.0. La version installée dans le futur projet reste à relever.
+Recherche du 2 décembre 2026 avec Codex (famille GPT-6.2, recherche Web active). Les références 
+consultées portent sur Unity 6.0 et ProBuilder 6.0. La version installée dans le futur projet reste à 
+relever.
 
 **Extrait de la demande initiale de l’équipe**
 
-> Notre sujet est comment apprendre Unity: On va faire 2 ateliers: un pour detecter des collisions de joueurs et lautre sur comment creer une carte avec les outils integrer de unity/ essayer de la rendre procedurales.
+> Notre sujet est comment apprendre Unity: On va faire 2 ateliers: un pour detecter des collisions de 
+joueurs et lautre sur comment creer une carte avec les outils integrer de unity/ essayer de la rendre 
+procedurales.
 
-**Résultat de la recherche assistée.** Utiliser une capsule munie d’un Rigidbody dynamique pour le joueur permet d’étudier deux interactions dans une même scène. Un mur solide illustre le contact physique. Une zone traversable signale l’arrivée du joueur. Pour construire la carte, commencer avec des formes simples dans l’éditeur et envisager ProBuilder pour modifier leur géométrie. Pour expérimenter la génération, conserver l’entrée et la sortie, puis sélectionner une variante de salle à partir d’une graine.
+**Version du modèle.** La recherche a été faite avec Codex, famille GPT-6.2. La variante exacte du 
+modèle utilisé pour cette première recherche reste inconnue.
 
-## Audit des affirmations et corpus primaire
+**Résumé de la réponse.** 
+Le LLM propose une capsule avec un collider et un Rigidbody dynamique pour incarner le joueur. Un mur 
+solide permet d’observer le contact physique et une zone traversable signale l’arrivée. La carte 
+commence avec des formes simples. ProBuilder peut ensuite servir à modifier leur géométrie. Pour 
+l’extension procédurale, le modèle propose de garder l’entrée et la sortie fixes et de choisir une 
+variante de salle à partir d’une graine.
 
-| Question à vérifier                           | Ce que précise la source                                                                                                                                                                                                                                                                                       | Intérêt pour le projet                                                                                                               |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Quand le jeu reçoit-il un contact physique ?  | L’événement fournit un objet `Collision` qui contient des informations sur le contact. Dans le montage retenu, le joueur porte un Rigidbody non cinématique et le mur un collider solide. [API OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnCollisionEnter.html) | Vérifier pourquoi un script reçoit un événement quand le joueur touche le mur.                                                       |
-| Comment reconnaître l’entrée dans la sortie ? | `OnTriggerEnter` reçoit le collider qui entre dans la zone. La configuration proposée associe un collider marqué _Is Trigger_ sur la sortie et un Rigidbody sur le joueur. [API OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html)                    | Identifier le joueur et détecter son passage tout en le laissant traverser.                                                          |
-| Quel outil permet de dessiner les salles ?    | ProBuilder est un paquet Unity de modélisation de géométrie dans l’éditeur. Sa documentation est versionnée séparément de celle du moteur. [Manuel ProBuilder](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html)                                                                   | Source pivot pour le second atelier. Vérifier la version du paquet avant de retenir un tutoriel qui montre ses menus.                |
-| Que garantit une graine ?                     | `Random.InitState` initialise le générateur pseudo-aléatoire. Une même graine permet de retrouver la séquence dans les mêmes conditions et avec le même ordre de tirage. [API Random.InitState](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html)                           | Reproduire une variante qui pose problème. L’alignement des portes et l’accès à la sortie dépendent des règles conçues par l’équipe. |
+**Discussion.** Cette proposition permet d’utiliser la même scène pour les deux ateliers. Deux 
+questions guident la vérification de la réponse. Quelles conditions déclenchent chaque événement de 
+collision ? Comment s’assurer que le joueur peut encore atteindre la sortie après avoir changé de 
+salle ?
 
-## Comparaison des méthodes
+## Audit des citations
 
-La synthèse du LLM relie la physique du joueur à la construction de la carte. La lecture directe des références révèle deux détails qui changent le prototype : les deux événements reçoivent des paramètres différents, et le choix d’une graine ne résout pas la connexion des salles. Le manuel ProBuilder couvre la construction de la géométrie ; les fiches de l’API complètent ce manuel pour les interactions et les tirages aléatoires. Aucune des quatre pages consultées ne couvre seule les deux ateliers.
+| Affirmation de la synthèse | Résultat de la lecture de la source originale |
+| --- | --- |
+| Le joueur peut détecter le contact avec un mur solide. | **Fidèle.** `OnCollisionEnter` reçoit un 
+objet `Collision` qui décrit notamment les points de contact. Au moins un des deux colliders doit être 
+associé à un Rigidbody non cinématique pour que l’événement soit envoyé. Dans notre scène, c’est celui 
+du joueur. [Documentation Unity 6.0 — OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/
+ScriptReference/Collider.OnCollisionEnter.html) |
+| Le joueur peut traverser une zone de sortie qui détecte son arrivée. | **Fidèle.** Lorsque les 
+colliders se chevauchent, celui de la sortie, configuré avec *Is Trigger*, permet de détecter le 
+passage. `OnTriggerEnter` reçoit l’autre `Collider`, ce qui permet au script d’identifier le joueur. Le 
+Rigidbody du joueur fournit le corps physique pour cette configuration. [Documentation Unity 6.0 — 
+OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.
+html) |
+| ProBuilder sert à construire et à modifier la géométrie de la carte dans Unity. | **Fidèle.** Le 
+manuel confirme que le paquet permet de créer, modifier et texturer la géométrie dans l’éditeur pour 
+prototyper des niveaux. Il indique aussi comment installer le paquet, dont la version doit être relevée 
+séparément de celle de l’éditeur. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.
+probuilder@6.0/manual/index.html) |
+| Une graine permet de reproduire le choix d’une variante de salle. | **Fidèle pour le tirage, 
+extrapolation pour la carte.** `Random.InitState` initialise une séquence pseudo-aléatoire. Reprendre 
+la même graine avec le même code et le même ordre de tirage permet de reproduire le choix. Garder les 
+ouvertures alignées et la sortie accessible relève des règles de construction et des essais de 
+l’équipe. [Documentation Unity 6.0 — Random.InitState](https://docs.unity3d.com/6000.0/Documentation/
+ScriptReference/Random.InitState.html) |
 
-## Suivre les changements
+## Comparaison méthodologique
 
-- À chaque changement de version de ProBuilder, consulter le [journal des versions](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/changelog/CHANGELOG.html) et vérifier si les commandes illustrées dans l’atelier ont changé.
-- Chercher les difficultés rencontrées par d’autres utilisateurs sur [Unity Discussions](https://discussions.unity.com/), en précisant le nom du composant et la version de l’éditeur. Confirmer les solutions proposées dans une scène minimale.
-- Suivre les exemples de génération de cartes de [Sebastian Lague](https://www.youtube.com/@SebastianLague) pour repérer des idées d’algorithmes. Vérifier séparément la compatibilité du code avec le projet de l’équipe.
+Le LLM a proposé rapidement un scénario commun aux deux ateliers. La lecture directe de la 
+documentation versionnée a permis de vérifier ce qu’il faut configurer dans l’inspecteur et le type 
+reçu par chaque événement. Cette distinction change le code de l’atelier. On lit les données de contact 
+dans `Collision` pour le mur et on utilise le `Collider` reçu pour identifier le joueur à la sortie. 
+[OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.
+OnCollisionEnter.html) · [OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/
+Collider.OnTriggerEnter.html)
 
-## Vérifications à faire dans Unity
+Une recherche Web directe a aussi mené au dépôt de Sebastian Lague, qui donne accès au code de sa série 
+sur la génération de terrains Unity par épisode. Ce dépôt montre une application de la génération 
+procédurale à un terrain. Pour notre carte intérieure, la question à tester est plus précise. Chaque 
+variante de salle conserve-t-elle un passage de l’entrée à la sortie ? [Dépôt Procedural Landmass 
+Generation](https://github.com/SebLague/Procedural-Landmass-Generation)
 
-1. Noter la version exacte de l’éditeur et, si utilisé, du paquet ProBuilder.
-2. Tester le même joueur contre un mur puis dans une zone de sortie. Consigner le composant modifié et l’événement observé.
-3. Tester deux fois une même graine, puis une graine différente. Comparer la salle choisie et parcourir la carte jusqu’à la sortie. Une graine différente peut sélectionner la même salle si le nombre de variantes est faible.
+## Source pivot
+
+Le manuel de ProBuilder 6.0 est la source pivot pour l’atelier de création de carte. Il détaille les 
+outils de géométrie qui permettent de passer des formes simples à une salle modifiable dans l’éditeur. 
+Les références de l’API Unity complètent ce guide pour les collisions, les zones de déclenchement et la 
+reproduction des tirages. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.
+probuilder@6.0/manual/index.html)
+
+## Corpus pour les notes de cours
+
+- **Atelier 1 — Références officielles des événements de physique.** Elles donnent les signatures des 
+méthodes et les conditions pour reproduire les deux interactions avec la même capsule. 
+[OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.
+OnCollisionEnter.html) · [OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/
+Collider.OnTriggerEnter.html)
+- **Atelier 2 — Manuel et journal des versions de ProBuilder.** Le manuel décrit les outils de 
+construction de la salle. Le journal aide à vérifier si une différence de menu ou de comportement vient 
+de la version du paquet. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.
+probuilder@6.0/manual/index.html) · [Journal des versions](https://docs.unity3d.com/Packages/com.unity.
+probuilder@6.0/changelog/CHANGELOG.html)
+- **Extension procédurale — Référence officielle de `Random.InitState`.** Son exemple d’initialisation 
+permet d’expliquer comment retrouver un tirage lors d’un test. L’exercice associé consiste à rejouer 
+une même graine, puis à parcourir les variantes pour vérifier l’accès à la sortie. [Random.InitState]
+(https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html)
+
+## Veille communautaire
+
+- **Unity Discussions.** Les questions et réponses sur la physique et les outils de l’éditeur aident à 
+repérer les problèmes qui reviennent. Pour juger de l’activité de la communauté sur un sujet, on peut 
+regarder la date des échanges, les versions citées et la présence d’exemples reproductibles. [Unity 
+Discussions](https://discussions.unity.com/)
+- **Sebastian Lague.** Sa chaîne et le code de sa série sur les terrains permettent de suivre les 
+expérimentations d’un développeur indépendant et d’étudier ses choix d’implémentation. [Chaîne YouTube]
+(https://www.youtube.com/@SebastianLague) · [Code de la série](https://github.com/SebLague/
+Procedural-Landmass-Generation)
+- **Vidéo proposée par l’équipe.** Un retour d’expérience l’associe à la création d’un terrain Unity. 
+La page YouTube était inaccessible lors de la vérification, donc son contenu exact reste à confirmer. 
+[Vidéo YouTube](https://www.youtube.com/watch?v=WbZpj8WcjN0) · [Retour d’expérience](https://imgur.com/
+gallery/low-poly-deal-breaker-N7xBLbg)
+
+## Sources
+
+- [Documentation Unity 6.0 — OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnCollisionEnter.html)
+- [Documentation Unity 6.0 — OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html)
+- [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html)
+- [Documentation Unity 6.0 — Random.InitState](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html)
+- [Dépôt Procedural Landmass Generation](https://github.com/SebLague/Procedural-Landmass-Generation)
+- [Journal des versions](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/changelog/CHANGELOG.html)
+- [Unity Discussions](https://discussions.unity.com/)
+- [Chaîne YouTube](https://www.youtube.com/@SebastianLague)
+- [Vidéo YouTube](https://www.youtube.com/watch?v=WbZpj8WcjN0)
+- [Retour d’expérience](https://imgur.com/gallery/low-poly-deal-breaker-N7xBLbg)
