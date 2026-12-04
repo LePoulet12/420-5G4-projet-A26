@@ -13,4 +13,4 @@ weight = 2
 
 - Comment une graine permet de reproduire un choix de modules et quelles contraintes gardent le parcours accessible.
 
-Le corpus de départ figure dans la [veille technologique]({{< relref "veille_techno.md" >}}).
+Le corpus de départ figure dans la [veille technologique]({{% relref "veille_techno.md" %}}).

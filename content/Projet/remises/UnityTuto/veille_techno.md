@@ -41,28 +41,10 @@ salle ?
 
 | Affirmation de la synthèse | Résultat de la lecture de la source originale |
 | --- | --- |
-| Le joueur peut détecter le contact avec un mur solide. | **Fidèle.** `OnCollisionEnter` reçoit un 
-objet `Collision` qui décrit notamment les points de contact. Au moins un des deux colliders doit être 
-associé à un Rigidbody non cinématique pour que l’événement soit envoyé. Dans notre scène, c’est celui 
-du joueur. [Documentation Unity 6.0 — OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/
-ScriptReference/Collider.OnCollisionEnter.html) |
-| Le joueur peut traverser une zone de sortie qui détecte son arrivée. | **Fidèle.** Lorsque les 
-colliders se chevauchent, celui de la sortie, configuré avec *Is Trigger*, permet de détecter le 
-passage. `OnTriggerEnter` reçoit l’autre `Collider`, ce qui permet au script d’identifier le joueur. Le 
-Rigidbody du joueur fournit le corps physique pour cette configuration. [Documentation Unity 6.0 — 
-OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.
-html) |
-| ProBuilder sert à construire et à modifier la géométrie de la carte dans Unity. | **Fidèle.** Le 
-manuel confirme que le paquet permet de créer, modifier et texturer la géométrie dans l’éditeur pour 
-prototyper des niveaux. Il indique aussi comment installer le paquet, dont la version doit être relevée 
-séparément de celle de l’éditeur. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.
-probuilder@6.0/manual/index.html) |
-| Une graine permet de reproduire le choix d’une variante de salle. | **Fidèle pour le tirage, 
-extrapolation pour la carte.** `Random.InitState` initialise une séquence pseudo-aléatoire. Reprendre 
-la même graine avec le même code et le même ordre de tirage permet de reproduire le choix. Garder les 
-ouvertures alignées et la sortie accessible relève des règles de construction et des essais de 
-l’équipe. [Documentation Unity 6.0 — Random.InitState](https://docs.unity3d.com/6000.0/Documentation/
-ScriptReference/Random.InitState.html) |
+| Le joueur peut détecter le contact avec un mur solide. | **Fidèle.** `OnCollisionEnter` reçoit un objet `Collision` qui contient notamment les points de contact. Au moins un des deux colliders doit être associé à un `Rigidbody` non cinématique pour que l’événement soit envoyé. Dans notre scène, c’est celui du joueur. [Documentation Unity 6.0 — OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnCollisionEnter.html) |
+| Le joueur peut traverser une zone de sortie qui détecte son arrivée. | **Fidèle.** Quand les colliders se chevauchent, l’option *Is Trigger* sur le collider de la sortie permet de détecter le passage. `OnTriggerEnter` reçoit l’autre `Collider`, ce qui permet au script d’identifier le joueur. Dans cette configuration, le `Rigidbody` est sur le joueur. [Documentation Unity 6.0 — OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html) |
+| ProBuilder sert à construire et à modifier la géométrie de la carte dans Unity. | **Fidèle.** Le manuel confirme que ProBuilder permet de créer, de modifier et de texturer la géométrie dans l’éditeur pour prototyper des niveaux. Il explique aussi comment installer le paquet. La version du paquet et celle de l’éditeur doivent être relevées séparément. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html) |
+| Une graine permet de reproduire le choix d’une variante de salle. | **Fidèle pour le tirage, extrapolation pour la carte.** `Random.InitState` initialise une séquence pseudo-aléatoire. Avec la même graine, le même code et le même ordre de tirage, on peut reproduire le choix. L’équipe doit aligner les ouvertures et tester chaque variante pour vérifier que la sortie reste accessible. [Documentation Unity 6.0 — Random.InitState](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html) |
 
 ## Comparaison méthodologique
 
