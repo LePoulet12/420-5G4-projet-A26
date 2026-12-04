@@ -22,8 +22,7 @@ relever.
 joueurs et lautre sur comment creer une carte avec les outils integrer de unity/ essayer de la rendre 
 procedurales.
 
-**Version du modèle.** La recherche a été faite avec Codex, famille GPT-6.2. La variante exacte du 
-modèle utilisé pour cette première recherche reste inconnue.
+**Version du modèle.** La recherche a été faite avec Codex, famille GPT-6.2.
 
 **Résumé de la réponse.** 
 Le LLM propose une capsule avec un collider et un Rigidbody dynamique pour incarner le joueur. Un mur 
@@ -74,14 +73,10 @@ probuilder@6.0/manual/index.html)
 
 - **Atelier 1 — Références officielles des événements de physique.** Elles donnent les signatures des 
 méthodes et les conditions pour reproduire les deux interactions avec la même capsule. 
-[OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.
-OnCollisionEnter.html) · [OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/
-Collider.OnTriggerEnter.html)
+[OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnCollisionEnter.html) · [OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html)
 - **Atelier 2 — Manuel et journal des versions de ProBuilder.** Le manuel décrit les outils de 
 construction de la salle. Le journal aide à vérifier si une différence de menu ou de comportement vient 
-de la version du paquet. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.
-probuilder@6.0/manual/index.html) · [Journal des versions](https://docs.unity3d.com/Packages/com.unity.
-probuilder@6.0/changelog/CHANGELOG.html)
+de la version du paquet. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html) · [Journal des versions](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/changelog/CHANGELOG.html)
 - **Extension procédurale — Référence officielle de `Random.InitState`.** Son exemple d’initialisation 
 permet d’expliquer comment retrouver un tirage lors d’un test. L’exercice associé consiste à rejouer 
 une même graine, puis à parcourir les variantes pour vérifier l’accès à la sortie. [Random.InitState]
@@ -99,8 +94,7 @@ expérimentations d’un développeur indépendant et d’étudier ses choix d�
 Procedural-Landmass-Generation)
 - **Vidéo proposée par l’équipe.** Un retour d’expérience l’associe à la création d’un terrain Unity. 
 La page YouTube était inaccessible lors de la vérification, donc son contenu exact reste à confirmer. 
-[Vidéo YouTube](https://www.youtube.com/watch?v=WbZpj8WcjN0) · [Retour d’expérience](https://imgur.com/
-gallery/low-poly-deal-breaker-N7xBLbg)
+[Vidéo YouTube](https://www.youtube.com/watch?v=WbZpj8WcjN0) · [Retour d’expérience](https://imgur.com/gallery/low-poly-deal-breaker-N7xBLbg) · [Reddit](https://www.reddit.com/r/Unity3D/)
 
 ## Sources
 
