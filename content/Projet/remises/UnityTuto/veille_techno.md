@@ -51,23 +51,19 @@ Le LLM a proposé rapidement un scénario commun aux deux ateliers. La lecture d
 documentation versionnée a permis de vérifier ce qu’il faut configurer dans l’inspecteur et le type 
 reçu par chaque événement. Cette distinction change le code de l’atelier. On lit les données de contact 
 dans `Collision` pour le mur et on utilise le `Collider` reçu pour identifier le joueur à la sortie. 
-[OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.
-OnCollisionEnter.html) · [OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/
-Collider.OnTriggerEnter.html)
+[OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnCollisionEnter.html) · [OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html)
 
 Une recherche Web directe a aussi mené au dépôt de Sebastian Lague, qui donne accès au code de sa série 
 sur la génération de terrains Unity par épisode. Ce dépôt montre une application de la génération 
 procédurale à un terrain. Pour notre carte intérieure, la question à tester est plus précise. Chaque 
-variante de salle conserve-t-elle un passage de l’entrée à la sortie ? [Dépôt Procedural Landmass 
-Generation](https://github.com/SebLague/Procedural-Landmass-Generation)
+variante de salle conserve-t-elle un passage de l’entrée à la sortie ? · [Dépôt Procedural Landmass Generation](https://github.com/SebLague/Procedural-Landmass-Generation)
 
 ## Source pivot
 
 Le manuel de ProBuilder 6.0 est la source pivot pour l’atelier de création de carte. Il détaille les 
 outils de géométrie qui permettent de passer des formes simples à une salle modifiable dans l’éditeur. 
 Les références de l’API Unity complètent ce guide pour les collisions, les zones de déclenchement et la 
-reproduction des tirages. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.
-probuilder@6.0/manual/index.html)
+reproduction des tirages. · [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html)
 
 ## Corpus pour les notes de cours
 
@@ -79,22 +75,17 @@ construction de la salle. Le journal aide à vérifier si une différence de men
 de la version du paquet. [Manuel ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html) · [Journal des versions](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/changelog/CHANGELOG.html)
 - **Extension procédurale — Référence officielle de `Random.InitState`.** Son exemple d’initialisation 
 permet d’expliquer comment retrouver un tirage lors d’un test. L’exercice associé consiste à rejouer 
-une même graine, puis à parcourir les variantes pour vérifier l’accès à la sortie. [Random.InitState]
-(https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html)
+une même graine, puis à parcourir les variantes pour vérifier l’accès à la sortie. · [Random_InitState](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html)
 
 ## Veille communautaire
 
 - **Unity Discussions.** Les questions et réponses sur la physique et les outils de l’éditeur aident à 
 repérer les problèmes qui reviennent. Pour juger de l’activité de la communauté sur un sujet, on peut 
-regarder la date des échanges, les versions citées et la présence d’exemples reproductibles. [Unity 
-Discussions](https://discussions.unity.com/)
+regarder la date des échanges, les versions citées et la présence d’exemples reproductibles. · [Unity Discussions](https://discussions.unity.com/)
 - **Sebastian Lague.** Sa chaîne et le code de sa série sur les terrains permettent de suivre les 
-expérimentations d’un développeur indépendant et d’étudier ses choix d’implémentation. [Chaîne YouTube]
-(https://www.youtube.com/@SebastianLague) · [Code de la série](https://github.com/SebLague/
-Procedural-Landmass-Generation)
-- **Vidéo proposée par l’équipe.** Un retour d’expérience l’associe à la création d’un terrain Unity. 
-La page YouTube était inaccessible lors de la vérification, donc son contenu exact reste à confirmer. 
-[Vidéo YouTube](https://www.youtube.com/watch?v=WbZpj8WcjN0) · [Retour d’expérience](https://imgur.com/gallery/low-poly-deal-breaker-N7xBLbg) · [Reddit](https://www.reddit.com/r/Unity3D/)
+expérimentations d’un développeur indépendant et d’étudier ses choix d’implémentation. · [Chaîne_YouTube](https://www.youtube.com/@SebastianLague) · [Code de la série](https://github.com/SebLague/Procedural-Landmass-Generation)
+- **Vidéo intéressante.** Playliste complète qui parle la génération procédurale
+[Vidéo YouTube](https://www.youtube.com/watch?v=WbZpj8WcjN0) · [Site de modèle](https://imgur.com/gallery/low-poly-deal-breaker-N7xBLbg) · [Reddit](https://www.reddit.com/r/Unity3D/)
 
 ## Sources
 

@@ -5,11 +5,11 @@ weight = 3
 
 ## Atelier 1 — Détecter les collisions du joueur
 
-Objectif prévu : distinguer le contact avec un mur de l’entrée dans une zone de sortie. Le test sera réussi si le mur arrête le joueur et si franchir la sortie déclenche un événement observable.
+Objectif prévu : distinguer le contact avec un sol qui va n'a pas de collision et un sol qui en a. On va prendre l'épreuve de Squid Games en guise d'exemple, une serie de ~10 panneau de vitre de long, 2 de large, en haut d'un gouffre. 1/2 n'aura pas de collision. 
 
-## Atelier 2 — Construire une carte 3D
+## Atelier 2 — Modifier un éléments de manière procédurale
 
-Objectif prévu : assembler deux salles reliées par un passage avec les outils de l’éditeur. Le joueur devra pouvoir partir de l’entrée et atteindre la zone de sortie du premier atelier.
+Objectif prévu : Chaque fois qu'on lance le monde, un certain élément sera géneré de manière procédurale
 
 Extension procédurale envisagée : remplacer la salle intermédiaire d’un parcours par un module tiré parmi plusieurs variantes dont les ouvertures sont alignées.
 
