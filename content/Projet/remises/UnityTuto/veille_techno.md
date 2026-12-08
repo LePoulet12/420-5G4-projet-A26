@@ -31,10 +31,21 @@ commence avec des formes simples. ProBuilder peut ensuite servir à modifier leu
 l’extension procédurale, le modèle propose de garder l’entrée et la sortie fixes et de choisir une
 variante de salle à partir d’une graine.
 
+{{% expand title="Voir la proposition initiale du LLM" %}}
+En 3D, je vous proposerais « Créer et tester un niveau 3D à la première personne dans Unity avec ProBuilder ». Vous gardez votre idée de créer une map pour un jeu. Avec ProBuilder, vous pouvez construire le sol, les murs, les plateformes et les rampes directement dans l’éditeur Unity.
+
+Votre map pourrait être une salle d’exploration avec une sortie en hauteur. Le joueur entre au rez-de-chaussée et aperçoit la porte de sortie sur une passerelle. Votre défi consiste à construire un chemin qu’il peut réellement parcourir. Fournissez un personnage à la première personne déjà configuré pour pouvoir consacrer l’atelier à la création du niveau.
+{{% /expand %}}
+
 **Discussion.** Cette proposition permet d’utiliser la même scène pour les deux ateliers. Deux
 questions guident la vérification de la réponse. Quelles conditions déclenchent chaque événement de
 collision ? Comment s’assurer que le joueur peut encore atteindre la sortie après avoir changé de
 salle ?
+
+**Sur quoi on s'est mis d'accord**
+
+Atelier 1 : L'épreuve de Squid Games
+Atelier 2 : Les vitres aléatoires
 
 ## Audit des citations
 

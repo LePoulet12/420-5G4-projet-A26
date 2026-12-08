@@ -76,9 +76,9 @@ Lorsqu’on dépose le joueur au-dessus du sol, la gravité le fait descendre. A
 
 Pour l'atelier 1, on veut que le joueur puisse traverser certains panneaux de vitres. On active donc l’option **Is Trigger** sur le collider qui occupe l’ouverture. Unity détecte l’entrée dans ce volume tout en permettant au joueur de le traverser. On peut alors déclencher une action, comme faire tomber le joueur.
 
-### 2.2. La génération procédurale
+### 2.2. La génération procédurale à partir de modules prédéfinis.
 
-La génération procédurale consiste à créer ou à modifier du contenu automatiquement en suivant des règles définies à l’avance. Dans le deuxième atelier, le but est de changer un élément de la scène au démarrage du jeu. Dans Unity, on peut préparer plusieurs versions d’un élément dans l’éditeur et laisser un script choisir laquelle utiliser. Ainsi, chaque lancement du jeu peut donner un résultat différent ou choisir la même version.
+La génération procédurale à partir de modules prédéfinis consiste à créer ou à modifier du contenu automatiquement en suivant des règles définies à l’avance. Dans le deuxième atelier, le but est de changer un élément de la scène au démarrage du jeu. Dans Unity, on peut préparer plusieurs versions d’un élément dans l’éditeur et laisser un script choisir laquelle utiliser. Ainsi, chaque lancement du jeu peut donner un résultat différent ou choisir la même version.
 
 Cette idée peut aussi être utilisée pour changer la salle intermédiaire d’un parcours. Les deux sections fixes du parcours restent au même endroit. Le script choisit une salle parmi plusieurs versions préparées à l’avance. Les ouvertures de chaque salle doivent s’aligner avec celles des sections fixes. Par exemple, on peut déplacer un obstacle pour créer un chemin différent. En jouant, on vérifie que le personnage a assez de place pour contourner l’obstacle et traverser la salle.
 
@@ -90,21 +90,22 @@ Une graine est une valeur de départ qui permet de reproduire les mêmes choix a
 
 ## 3. Exemple dans un jeu connu — Minecraft
 
-### Génération du monde dans Java Edition
+### Comment Minecraft assemble un village
 
-Quand on crée un monde dans Minecraft, le jeu utilise une graine pour créer le terrain. Pour voir à quoi elle sert, on peut créer deux mondes avec la même version de Java Edition, la même graine et les mêmes réglages. En allant aux mêmes coordonnées dans les deux mondes, on devrait retrouver le même terrain, par exemple une colline près d’une rivière. Si on construit une maison sur cette colline dans le premier monde, elle sera seulement présente dans la sauvegarde de ce monde. La graine permet donc de retrouver le même terrain, mais pas les constructions faites par le joueur. [Minecraft Help — retrouver la graine d’un monde Java](https://help.minecraft.net/hc/en-us/articles/34467817926925)
+Dans Minecraft Java Edition, un village est créé en assemblant des modèles déjà préparés, comme des maisons et des chemins. Ces modèles sont regroupés dans des listes appelées *template pools*. Par exemple, dans un village de plaine, le jeu peut commencer par un point central, ajouter des chemins, puis choisir des maisons à placer le long de ces chemins. Le type de village détermine quels modèles le jeu peut utiliser. [Minecraft Wiki — Villages](https://minecraft.wiki/w/Village) · [Minecraft Wiki — Template pools](https://minecraft.wiki/w/Template_pool)
 
-Pour voir ce qui change avec une autre graine, on peut créer un troisième monde en changeant seulement cette valeur. En allant aux mêmes coordonnées, on pourra observer un terrain différent. Cela permet de comparer les terrains créés avec différentes graines.
+Les blocs de raccordement, appelés *jigsaw blocks*, servent à relier les différentes parties d’un village. Ils indiquent au jeu où et comment placer un nouveau morceau. Le jeu cherche deux points de raccord qui peuvent se connecter, puis essaie de placer le nouveau morceau. Ainsi, une même maison peut se retrouver dans plusieurs villages, mais avec des chemins et des bâtiments différents autour d’elle. Les villages sont donc différents grâce au choix des morceaux et à la façon dont ils sont placés. [Minecraft Wiki — Génération des structures jigsaw](https://minecraft.wiki/w/Jigsaw_structure)
+
+### Le rôle de la graine et le lien avec Unity
+
+Pour voir l’effet de la graine, on peut créer deux mondes avec la même graine, la même version de Minecraft Java Edition et les mêmes réglages. Ensuite, on compare un village situé aux mêmes coordonnées dans les deux mondes. On devrait alors retrouver le même village, avec les mêmes bâtiments et les mêmes chemins. Par contre, les changements faits par les joueurs, comme la construction d’une nouvelle maison, sont conservés dans la sauvegarde du monde. [Minecraft Help — Retrouver la graine d’un monde Java](https://help.minecraft.net/hc/en-us/articles/34467817926925)
+
+Notre deuxième atelier applique ce principe à une seule pièce du parcours. Chaque prefab de salle correspond à un module préparé dans Unity. Le script utilise une graine pour choisir une variante et la place entre deux sections fixes. Les ouvertures occupent les mêmes positions dans chaque variante pour que la salle s’aligne avec le reste du parcours.
 
 ### Collisions des blocs dans Bedrock Edition
 
-Dans la documentation de Bedrock Edition, le composant minecraft:collision_box permet de définir quelle partie d’un bloc empêche les personnages et les autres éléments de passer à travers. Avec la valeur true, la collision prend toute la place du bloc. Une boîte de collision plus basse peut occuper seulement la moitié du bloc et permettre au personnage de marcher dessus. Avec la valeur false, le personnage peut traverser le bloc, même si celui-ci reste visible. Ce dernier exemple ressemble à ce que nous avons fait dans le premier atelier avec Unity. Sur le pont de verre, certains panneaux permettent au personnage de marcher dessus grâce à leur collider. Par contre, lorsqu’il avance sur un panneau sans collision, il passe à travers et tombe dans le vide.[Microsoft Learn — boîte de collision des blocs](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_collision_box?view=minecraft-bedrock-stable)
-
-### Lien avec la carte de l’atelier
-
-Dans Minecraft, les blocs servent à construire le terrain. Pour notre deuxième atelier, le script choisit plutôt une salle complète qui a été créée à l’avance dans Unity. La graine permet de retrouver la même salle pour vérifier un problème. Par exemple, si un obstacle empêche le personnage de traverser la salle, on peut relancer le jeu avec la même graine pour retrouver la salle. On peut ensuite déplacer l’obstacle et vérifier si le passage fonctionne correctement.
-
-Le premier atelier permet de comprendre comment les collisions influencent les déplacements du personnage. Le deuxième permet de voir comment ces collisions agissent dans un parcours qui peut changer à chaque lancement du jeu.
+Le composant `minecraft:collision_box` définit la partie d’un bloc qui bloque le passage du joueur. Il peut couvrir tout le bloc, une partie du bloc ou être désactivé. Un bloc peut donc rester visible tout en laissant passer le joueur.
+Le premier atelier utilise cette fonction avec des panneaux de verre. Ceux qui ont un collider permettent au joueur de marcher dessus, tandis que ceux qui n’en ont pas le laissent tomber. [Microsoft Learn — Boîte de collision des blocs](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_collision_box?view=minecraft-bedrock-stable)
 
 ## 4. Mise en œuvre dans Unity avec C#
 
@@ -307,7 +308,6 @@ La génération procédurale permet de faire varier la position des dalles fragi
 
 - [Manuel Unity](https://docs.unity3d.com/6000.0/Documentation/Manual/index.html) — notions de base et organisation des scènes.
 - [OnCollisionEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnCollisionEnter.html) et [OnTriggerEnter](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html) — conditions de détection et paramètres des méthodes.
-- [ProBuilder 6.0](https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html) — construction des salles dans l’éditeur.
 - [Random.InitState](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html), [Random.Range](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html) et [Object.Instantiate](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Object.Instantiate.html) — sélection reproductible et création des modules.
 - [Performances de la physique](https://docs.unity3d.com/6000.0/Documentation/Manual/physics-performance-issues.html) — interprétation des ralentissements.
 
