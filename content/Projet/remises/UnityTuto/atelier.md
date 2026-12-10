@@ -22,8 +22,8 @@ Prévoyez environ 2 h 30 pour l’ensemble. La durée comprend la prise en main,
 ### Étape 1 — Construire une première rangée
 
 1. Créez deux cubes à partir de **GameObject → 3D Object → Cube**. Réglez leur échelle sur `(2, 0.2, 2)`. Placez la dalle gauche en `(-1, 4, 0)` et la dalle droite en `(1, 4, 0)`.
-2. Nommez-les `VitreGauche` et `VitreDroite`. Sur la gauche, gardez le **Box Collider** activé et **Is Trigger** décoché. Sur la droite, décochez le composant **Box Collider** en entier. Laissez le **Mesh Renderer** activé sur les deux dalles.
-3. Placez un cube de récupération sous le pont, par exemple à `(0, -0.5, 9)` avec l’échelle `(10, 1, 26)`. Il récupérera la capsule après sa chute et rendra le résultat visible.
+2. Nommez-les `G_Vitre1` et `D_Vitre1`. Sur la gauche, gardez le **Box Collider** activé et **Is Trigger** mettre son center Y en 0.5 en size Y a 2, ajoutez un second box Collider ne touchez pas a ses propriétés.
+3. Dupliquer ces deux vitres afin d'en avoir 10 de long (10x2). Respecter la nomenclature `G_VitreX` et `D_VitreX`. 
 
 ### Étape 2 — Comparer les deux vitres
 
