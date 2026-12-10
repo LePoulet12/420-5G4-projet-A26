@@ -126,7 +126,7 @@ La méthode ConfigurerVitre() reçoit une valeur booléenne (true ou false) prov
 
 Les vitres restent visibles, puisque le script modifie uniquement leur collider et non leur apparence.
 
-### Étape 3 — Créer les cartes prédéfinies
+### Étape 2 — Créer les cartes prédéfinies
 
 Créez un objet vide nommé `GenerateurMap` dans la hiérarchie. Créez ensuite un script nommé `GenerationMap.cs` et ajoutez-le à cet objet.
 
@@ -183,7 +183,7 @@ La boucle for parcourt les dix rangées et configure les deux vitres de chaque r
 
 Contrairement à la création de nouveaux objets, cette méthode modifie le comportement des vitres déjà présentes dans la scène.
 
-### Étape 4 — Associer les vitres au générateur
+### Étape 3 — Associer les vitres au générateur
 
 1. Sélectionnez l'objet GenerateurMap dans la hiérarchie.
 2. Dans l'inspecteur, donnez une taille de 10 au tableau Vitres Gauche.
@@ -196,7 +196,7 @@ Chaque vitre doit posséder le composant NewBehaviourScript pour être ajoutée 
 
 ![Inspecteur Unity du générateur avec les dix vitres de gauche et les dix vitres de droite associées dans l’ordre](../images/unity-generation-map-inspector.png)
 
-### Étape 5 — Vérifier la génération et la rejouabilité
+### Étape 4 — Vérifier la génération et la rejouabilité
 
 1. Lancez le jeu et vérifiez dans la console quelle carte a été sélectionnée.
 2. Sélectionnez les vitres d'une même rangée dans la hiérarchie. Vérifiez que la variable Traversable est cochée pour une seule des deux vitres.
