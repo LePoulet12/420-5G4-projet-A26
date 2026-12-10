@@ -67,3 +67,161 @@ public class NewBehaviourScript : MonoBehaviour
 
 4. Ajoutez le script à chaque vitre. Dans l’**Inspector** de chaque vitre, glissez l’en-tête de son premier **Box Collider**, celui dont **Is Trigger** est décoché, dans le champ **Collider Solide** du script.
 5. Relancez le jeu et sautez sur les vitres. Lors de ce test, le script rend chaque vitre traversable quand le joueur entre dans sa zone de détection. La vitre reste visible pendant que le joueur tombe.
+
+
+## Atelier 2 — Générer le pont à partir de cartes prédéfinies
+
+### Étape 1 — Configurer le comportement des vitres
+
+Remplacer le script `NewBehaviourScript.cs` et ajoutez-le aux 20 vitres.
+
+```csharp
+using UnityEngine;
+
+public class NewBehaviourScript : MonoBehaviour
+{
+    [SerializeField] private BoxCollider colliderSolide;
+
+    public bool traversable = false;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player") && traversable)
+        {
+            colliderSolide.enabled = false;
+        }
+    }
+
+    public void ConfigurerVitre(bool peutTraverser)
+    {
+        traversable = peutTraverser;
+        colliderSolide.enabled = true;
+    }
+}
+```
+
+Pour chaque vitre :
+
+1. Sélectionnez la vitre dans la hiérarchie.
+
+2. Repérez le composant NewBehaviourScript dans l'inspecteur.
+
+3. Faites glisser le Box Collider solide de la vitre dans le champ Collider Solide.
+
+4. Laissez la variable Traversable décochée. Le générateur modifiera cette valeur au lancement du jeu.
+
+5. Répétez ces étapes pour les 20 vitres.
+
+![Inspecteur Unity de D_Vitre1 avec le champ Collider Solide renseigné et Traversable décoché](../images/unity-vitre-inspector.png)
+
+La variable traversable détermine si le joueur peut traverser la vitre.
+
+La méthode OnTriggerEnter() est appelée lorsque le joueur entre dans la zone de détection de la vitre.
+
+- Si traversable est true, le collider solide est désactivé et le joueur traverse la vitre.
+
+- Si traversable est false, le collider solide reste activé et le joueur peut rester sur la vitre.
+
+La méthode ConfigurerVitre() reçoit une valeur booléenne (true ou false) provenant du générateur. Elle modifie la variable traversable et réactive le collider solide pour remettre la vitre dans son état initial.
+
+Les vitres restent visibles, puisque le script modifie uniquement leur collider et non leur apparence.
+
+### Étape 3 — Créer les cartes prédéfinies
+
+Créez un objet vide nommé `GenerateurMap` dans la hiérarchie. Créez ensuite un script nommé `GenerationMap.cs` et ajoutez-le à cet objet.
+
+```csharp
+using UnityEngine;
+
+public class GenerationMap : MonoBehaviour
+{
+    public NewBehaviourScript[] vitresGauche;
+    public NewBehaviourScript[] vitresDroite;
+
+    private int[,] maps =
+    {
+        // Map 1
+        { 0, 1, 0, 0, 1, 0, 1, 0, 0, 1 },
+
+        // Map 2
+        { 1, 0, 1, 0, 0, 1, 0, 1, 0, 0 },
+
+        // Map 3
+        { 0, 0, 1, 1, 0, 0, 1, 1, 0, 1 }
+    };
+
+    private void Start()
+    {
+        GenererMap();
+    }
+
+    public void GenererMap()
+    {
+        int map = Random.Range(0, maps.GetLength(0));
+
+        Debug.Log("Map sélectionnée : " + (map + 1));
+
+        for (int i = 0; i < 10; i++)
+        {
+            vitresGauche[i].ConfigurerVitre(maps[map, i] == 0);
+            vitresDroite[i].ConfigurerVitre(maps[map, i] == 1);
+        }
+    }
+}
+```
+
+Le tableau à deux dimensions maps contient trois cartes prédéfinies. Chaque ligne du tableau représente une carte complète et chaque valeur représente une rangée de deux vitres.
+
+| Valeur | Vitre gauche | Vitre droite |
+| --- | --- | --- |
+| `0` | Traversable | Solide |
+| `1` | Solide | Traversable |
+
+La méthode Random.Range() sélectionne aléatoirement une des trois maps au lancement du jeu.
+
+La boucle for parcourt les dix rangées et configure les deux vitres de chaque rangée. Cette méthode garantit qu'il y a toujours une vitre solide et une vitre traversable par rangée.
+
+Contrairement à la création de nouveaux objets, cette méthode modifie le comportement des vitres déjà présentes dans la scène.
+
+### Étape 4 — Associer les vitres au générateur
+
+1. Sélectionnez l'objet GenerateurMap dans la hiérarchie.
+2. Dans l'inspecteur, donnez une taille de 10 au tableau Vitres Gauche.
+3. Faites glisser les vitres G_Vitre1 à G_Vitre10 dans le tableau, en respectant leur ordre.
+4. Donnez une taille de 10 au tableau Vitres Droite.
+5. Faites glisser les vitres D_Vitre1 à D_Vitre10 dans le tableau, en respectant leur ordre.
+6. Vérifiez que toutes les vitres sont correctement associées et sauvegardez la scène.
+
+Chaque vitre doit posséder le composant NewBehaviourScript pour être ajoutée au tableau.
+
+![Inspecteur Unity du générateur avec les dix vitres de gauche et les dix vitres de droite associées dans l’ordre](../images/unity-generation-map-inspector.png)
+
+### Étape 5 — Vérifier la génération et la rejouabilité
+
+1. Lancez le jeu et vérifiez dans la console quelle carte a été sélectionnée.
+2. Sélectionnez les vitres d'une même rangée dans la hiérarchie. Vérifiez que la variable Traversable est cochée pour une seule des deux vitres.
+3. Testez une vitre solide. Le joueur doit pouvoir rester dessus.
+4. Testez une vitre traversable. Le joueur doit traverser la vitre et tomber.
+5. Arrêtez et relancez le jeu plusieurs fois. Vérifiez que le générateur peut sélectionner différentes cartes.
+6. Essayez de rejoindre la plateforme d'arrivée en utilisant uniquement les vitres solides.
+
+Il est possible que la même carte soit sélectionnée deux fois de suite, puisque la sélection est aléatoire.
+
+## Corrigé et dépannage
+
+| Vérification | Résultat attendu |
+| --- | --- |
+| Le joueur arrive sur une vitre solide | Son collider solide reste activé et le joueur reste sur la vitre. |
+| Le joueur arrive sur une vitre traversable | Son collider solide se désactive et le joueur tombe. |
+| Le générateur démarre | La console affiche le numéro de la carte sélectionnée. |
+| Les dix rangées sont configurées | Chaque rangée possède une vitre solide et une vitre traversable. |
+| Le jeu est relancé | Le générateur effectue un nouveau tirage. |
+| Un collider solide se désactive | La vitre reste visible. |
+
+- **Le joueur traverse les deux vitres.** Vérifiez les valeurs de la variable traversable et les Box Colliders.
+
+- **Les deux vitres restent solides.** Vérifiez que le personnage possède le tag Player, que les colliders de détection sont activés avec Is Trigger coché et que les conditions nécessaires au déclenchement de OnTriggerEnter() sont respectées, notamment la présence d'un Rigidbody sur au moins un des objets concernés.
+
+- **La console affiche `NullReferenceException`.** Vérifiez que les 20 vitres sont correctement associées aux deux tableaux du générateur et que chaque vitre possède un Box Collider solide.
+
+- **L’inspecteur affiche `Type mismatch`.** Retirez la référence incorrecte et associez de nouveau la vitre contenant le script NewBehaviourScript.
