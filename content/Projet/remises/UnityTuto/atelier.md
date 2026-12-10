@@ -7,11 +7,21 @@ weight = 3
 
 ## Objectifs
 
-Vous allez construire un parcours inspiré du pont de verre de *Squid Game*. À chaque rangée, une dalle soutient le joueur et l’autre le laisse tomber. Dans le premier atelier, vous placez les dalles à la main pour observer le rôle des collisions. Dans le second, vous assemblez dix rangées à partir de deux modules prédéfinis.
+Vous allez construire un parcours inspiré du pont de verre de *Squid Game*. À chaque rangée, une dalle soutient le joueur et l’autre le laisse tomber. Dans le premier atelier, vous placez les dalles à la main pour observer le rôle des collisions. Dans le second, un script choisit une des trois cartes prédéfinies et configure les vingt vitres déjà placées.
 
 Prévoyez environ 2 h 30 pour l’ensemble. La durée comprend la prise en main, la construction du pont, le script et les essais. Le téléchargement de Unity peut varier selon la connexion.
 
-## Préparation — Ouvrir une scène 3D
+## Préparation — Installer Unity et ouvrir une scène 3D
+
+### Installer Unity
+
+La vidéo démarre à 0:25.
+
+<iframe width="720" height="405" style="width: 100%; max-width: 720px; aspect-ratio: 16 / 9; height: auto;" src="https://www.youtube-nocookie.com/embed/A4v4OdRun8Y?start=25" title="Installer Unity" loading="lazy" allowfullscreen></iframe>
+
+[Ouvrir la vidéo sur YouTube à 0:25](https://youtu.be/A4v4OdRun8Y?t=25)
+
+### Préparer la scène
 
 1. Installez Unity Hub et un éditeur Unity 6 depuis le Hub. Créez un projet 3D ou ouvrez votre projet de départ du cours.
 2. Sauvegardez une scène sous le nom `PontManuel`. Pour les essais, utilisez votre personnage déjà contrôlable si vous en avez un. Une capsule avec gravité suffit pour réaliser tous les tests de chute.
@@ -37,11 +47,11 @@ Prévoyez environ 2 h 30 pour l’ensemble. La durée comprend la prise en main,
 
 ![Rigidbody de la vitre avec Is Kinematic coché et Use Gravity décoché](../images/atelier-rigidbody.png?width=820px)
 
-4. Dupliquez la paire jusqu’à obtenir dix rangées de deux vitres. Nommez les copies de `G_Vitre2` et `D_Vitre2` jusqu’à `G_Vitre10` et `D_Vitre10`.
+4. Dupliquez la paire jusqu’à obtenir dix rangées de deux vitres. Nommez les copies de `G_Vitre2` et `D_Vitre2` jusqu’à `G_Vitre10` et `D_Vitre10`. Espacez les centres des rangées de 2 unités sur Z, de 0 à 18. Ajoutez deux plateformes solides de taille `(4, 0.2, 2)`, au départ `(0, 4, -2)` et à l’arrivée `(0, 4, 20)`.
 
 ### Étape 2 — Tester les vitres et les rendre traversables
 
-1. Importez le modèle de joueur fourni et vérifiez que l’objet qui porte son collider a le tag `Player`.
+1. Pour reprendre le robot déjà configuré, ouvrez le projet de démonstration et utilisez le prefab du joueur dans votre scène. Vérifiez que l’objet qui porte le collider détecté par les vitres a le tag `Player`. Le dossier TimmyRobot contient les ressources du modèle. [Ressources de TimmyRobot](https://github.com/LePoulet12/DemoUnity/tree/main/Assets/SourceFiles/TimmyRobot)
 2. Cliquez sur **Play**, puis sautez sur les vitres. À ce stade, les deux côtés doivent soutenir le joueur.
 
 ![Bouton Play à gauche des commandes de lecture](../images/atelier-mode-play.png)
@@ -68,12 +78,11 @@ public class NewBehaviourScript : MonoBehaviour
 4. Ajoutez le script à chaque vitre. Dans l’**Inspector** de chaque vitre, glissez l’en-tête de son premier **Box Collider**, celui dont **Is Trigger** est décoché, dans le champ **Collider Solide** du script.
 5. Relancez le jeu et sautez sur les vitres. Lors de ce test, le script rend chaque vitre traversable quand le joueur entre dans sa zone de détection. La vitre reste visible pendant que le joueur tombe.
 
-
 ## Atelier 2 — Générer le pont à partir de cartes prédéfinies
 
 ### Étape 1 — Configurer le comportement des vitres
 
-Remplacer le script `NewBehaviourScript.cs` et ajoutez-le aux 20 vitres.
+Enregistrez une copie de la scène sous le nom `PontProcedural`. Remplacez le contenu de `NewBehaviourScript.cs` par le code ci-dessous. Vérifiez que le composant est présent sur les vingt vitres.
 
 ```csharp
 using UnityEngine;
@@ -181,7 +190,7 @@ La méthode Random.Range() sélectionne aléatoirement une des trois maps au lan
 
 La boucle for parcourt les dix rangées et configure les deux vitres de chaque rangée. Cette méthode garantit qu'il y a toujours une vitre solide et une vitre traversable par rangée.
 
-Contrairement à la création de nouveaux objets, cette méthode modifie le comportement des vitres déjà présentes dans la scène.
+Le script réutilise les vitres déjà présentes dans la scène et modifie leur comportement.
 
 ### Étape 3 — Associer les vitres au générateur
 
@@ -196,7 +205,7 @@ Chaque vitre doit posséder le composant NewBehaviourScript pour être ajoutée 
 
 ![Inspecteur Unity du générateur avec les dix vitres de gauche et les dix vitres de droite associées dans l’ordre](../images/unity-generation-map-inspector.png)
 
-### Étape 4 — Vérifier la génération et la rejouabilité
+### Étape 4 — Tester les cartes générées
 
 1. Lancez le jeu et vérifiez dans la console quelle carte a été sélectionnée.
 2. Sélectionnez les vitres d'une même rangée dans la hiérarchie. Vérifiez que la variable Traversable est cochée pour une seule des deux vitres.
@@ -225,3 +234,5 @@ Il est possible que la même carte soit sélectionnée deux fois de suite, puisq
 - **La console affiche `NullReferenceException`.** Vérifiez que les 20 vitres sont correctement associées aux deux tableaux du générateur et que chaque vitre possède un Box Collider solide.
 
 - **L’inspecteur affiche `Type mismatch`.** Retirez la référence incorrecte et associez de nouveau la vitre contenant le script NewBehaviourScript.
+
+[Dépôt GitHub du projet de démonstration](https://github.com/LePoulet12/DemoUnity)
