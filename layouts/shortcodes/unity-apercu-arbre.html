@@ -1,0 +1,11 @@
+<div id="apercu-arbre">
+  <form>
+    <label for="graine-arbre">Graine</label>
+    <input id="graine-arbre" type="number" value="42" min="-2147483648" max="2147483647" step="1" required>
+    <button type="submit">Générer</button>
+    <button type="button">Graine aléatoire</button>
+  </form>
+  <svg viewBox="0 0 400 300" width="100%" style="max-width: 640px; display: block; margin-top: 1rem" role="img" aria-label="Aperçu de l’arbre généré"></svg>
+  <p aria-live="polite"></p>
+</div>
+<script src="{{ "fichiers/unity-apercu-arbre.js" | relURL }}" defer></script>

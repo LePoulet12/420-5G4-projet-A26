@@ -220,9 +220,11 @@ Il est possible que la même carte soit sélectionnée deux fois de suite, puisq
 
 Ajoutez un arbre décoratif près de la plateforme de départ. Le pont sélectionne une carte parmi trois dispositions prédéfinies. L’arbre, lui, est construit au lancement à partir de paramètres tirés par le script. Sa graine détermine la hauteur du tronc, le nombre et la forme des branches ainsi que les teintes du feuillage.
 
-**Animation (20 secondes).** Les deux premiers lancements reprennent la graine 42 et donnent le même arbre. Au troisième lancement, la graine 17 illustre une variation des branches, de la hauteur et des teintes.
+#### Essayer différentes graines
 
-{{< video-player src="../../../../fichiers/unity-arbre-graines.mp4" type="video/mp4" id="unity-arbre-graines" >}}
+Saisissez une graine entière, puis cliquez sur **Générer**. Réessayez avec la même valeur pour retrouver le même arbre. Cet aperçu 2D utilise son propre générateur pseudo-aléatoire. Le script Unity applique ses propres tirages.
+
+{{< unity-apercu-arbre >}}
 
 #### Mettre en place le générateur
 
