@@ -216,6 +216,114 @@ Chaque vitre doit posséder le composant NewBehaviourScript pour être ajoutée 
 
 Il est possible que la même carte soit sélectionnée deux fois de suite, puisque la sélection est aléatoire.
 
+### Exercice bonus — Générer un arbre procédural
+
+Ajoutez un arbre décoratif près de la plateforme de départ. Le pont sélectionne une carte parmi trois dispositions prédéfinies. L’arbre, lui, est construit au lancement à partir de paramètres tirés par le script. Sa graine détermine la hauteur du tronc, le nombre et la forme des branches ainsi que les teintes du feuillage.
+
+**Animation (20 secondes).** Les deux premiers lancements reprennent la graine 42 et donnent le même arbre. Au troisième lancement, la graine 17 illustre une variation des branches, de la hauteur et des teintes.
+
+{{< video-player src="../../../../fichiers/unity-arbre-graines.mp4" type="video/mp4" id="unity-arbre-graines" >}}
+
+#### Mettre en place le générateur
+
+1. Dans la scène du pont, créez un objet vide nommé `Arbre` et placez son origine au niveau du sol, à côté de la plateforme. Gardez son échelle à `(1, 1, 1)`.
+2. Créez le fichier `Assets/ArbreProcedural.cs`, collez le code ci-dessous et ajoutez le composant **Arbre Procedural** à l’objet `Arbre`.
+
+```csharp
+using UnityEngine;
+
+public class ArbreProcedural : MonoBehaviour
+{
+    [SerializeField] private bool utiliserGraineFixe = true;
+    [SerializeField] private int graine = 42;
+    [SerializeField] private Color bois = new Color(0.38f, 0.22f, 0.11f);
+    [SerializeField] private Color feuillesFoncees = new Color(0.12f, 0.35f, 0.15f);
+    [SerializeField] private Color feuillesClaires = new Color(0.48f, 0.72f, 0.23f);
+
+    private void Start()
+    {
+        int graineUtilisee = utiliserGraineFixe
+            ? graine
+            : Random.Range(0, int.MaxValue);
+
+        var hasard = new System.Random(graineUtilisee);
+        Debug.Log($"Graine de l’arbre : {graineUtilisee}");
+
+        float hauteur = Tirer(hasard, 3f, 5f);
+        float diametre = Tirer(hasard, 0.35f, 0.65f);
+        int nombreBranches = hasard.Next(4, 9);
+        float angleInitial = Tirer(hasard, 0f, 360f);
+
+        CreerSegment(Vector3.zero, Vector3.up * hauteur, diametre);
+
+        for (int i = 0; i < nombreBranches; i++)
+        {
+            float niveau = Mathf.Lerp(0.45f, 0.9f, i / (nombreBranches - 1f));
+            Vector3 depart = Vector3.up * (hauteur * niveau);
+
+            float angle = angleInitial + i * 137.5f + Tirer(hasard, -20f, 20f);
+            Vector3 direction = Quaternion.Euler(0f, angle, 0f) * Vector3.forward;
+            float longueur = Tirer(hasard, 0.7f, 1.6f);
+            float montee = Tirer(hasard, 0.35f, 0.9f);
+            Vector3 bout = depart + direction * longueur + Vector3.up * montee;
+
+            CreerSegment(depart, bout, diametre * 0.35f);
+            CreerFeuillage(bout, hasard);
+        }
+
+        CreerFeuillage(Vector3.up * hauteur, hasard);
+    }
+
+    private void CreerSegment(Vector3 depart, Vector3 arrivee, float diametre)
+    {
+        GameObject segment = CreerForme(PrimitiveType.Cylinder, bois);
+        Vector3 direction = arrivee - depart;
+
+        segment.transform.localPosition = (depart + arrivee) / 2f;
+        segment.transform.localRotation = Quaternion.FromToRotation(Vector3.up, direction);
+        segment.transform.localScale = new Vector3(diametre, direction.magnitude / 2f, diametre);
+    }
+
+    private void CreerFeuillage(Vector3 position, System.Random hasard)
+    {
+        float taille = Tirer(hasard, 0.8f, 1.5f);
+        Color teinte = Color.Lerp(feuillesFoncees, feuillesClaires, (float)hasard.NextDouble());
+
+        GameObject feuillage = CreerForme(PrimitiveType.Sphere, teinte);
+        feuillage.transform.localPosition = position;
+        feuillage.transform.localScale = new Vector3(taille, taille * 0.8f, taille);
+    }
+
+    private GameObject CreerForme(PrimitiveType forme, Color couleur)
+    {
+        GameObject objet = GameObject.CreatePrimitive(forme);
+        objet.transform.SetParent(transform, false);
+        objet.GetComponent<Collider>().enabled = false;
+
+        var proprietes = new MaterialPropertyBlock();
+        proprietes.SetColor("_BaseColor", couleur); // URP
+        proprietes.SetColor("_Color", couleur);     // Matériau Standard
+        objet.GetComponent<Renderer>().SetPropertyBlock(proprietes);
+
+        return objet;
+    }
+
+    private static float Tirer(System.Random hasard, float min, float max)
+    {
+        return Mathf.Lerp(min, max, (float)hasard.NextDouble());
+    }
+}
+```
+
+Le script utilise des cylindres pour le tronc et les branches, puis des sphères pour les touffes de feuilles. Chaque branche part du tronc et reçoit une longueur, une inclinaison et une orientation. Les colliders des formes sont désactivés pour que l’arbre reste décoratif.
+
+#### Tester dans Unity
+
+1. Cochez **Utiliser Graine Fixe** et laissez la graine à `42`. Cliquez sur **Play**. Dans la **Hierarchy**, développez l’objet `Arbre` et observez le résultat dans la vue **Scene**.
+2. Arrêtez puis relancez le jeu avec la même graine et les mêmes couleurs dans l’Inspector. L’arbre doit retrouver la même forme et les mêmes teintes.
+3. Quittez le mode **Play**, changez la graine et relancez. Comparez la hauteur du tronc, la disposition des branches et les teintes du feuillage.
+4. Décochez **Utiliser Graine Fixe** et relancez. Recopiez la graine affichée dans la **Console**, puis remettez-la en graine fixe. Vérifiez que l’arbre obtenu se reproduit.
+
 ## Corrigé et dépannage
 
 | Vérification | Résultat attendu |
